@@ -9,7 +9,7 @@
 	"status": "done",
 	"activity": "finished",
 	"createdAt": "2026-12-07T17:08:04.142Z",
-	"updatedAt": "2026-12-07T17:08:34.748Z",
+	"updatedAt": "2026-12-07T17:14:49.431Z",
 	"usage": {
 		"model": "openrouter:google/gemini-3.5-flash-lite",
 		"inputTokens": 23370,
@@ -76,6 +76,6 @@
 	},
 	"delivery": {
 		"kind": "result",
-		"status": "pending"
+		"status": "delivered"
 	}
 }
