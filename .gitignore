@@ -1,0 +1,9 @@
+# Automatic graph copies: Git already keeps every version of graph/.
+graph-backup-*/
+# Usage log of the built-in plugins: nothing reads it.
+core-plugin-data/*/usage.jsonl
+# Community plugin code; keep only each plugin's data/ (its settings).
+plugins/*/*
+!plugins/*/data/
+# Graph layout: rewritten whenever the graph is opened, and recomputed if missing.
+graph/positions.json

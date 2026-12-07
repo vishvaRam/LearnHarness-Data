@@ -1,0 +1,36 @@
+{
+	"version": 1,
+	"agent": {
+		"workerRequestConcurrency": 15
+	},
+	"appearance": {
+		"theme": "catppuccin-mocha",
+		"fontFamily": "Arial",
+		"expandByDefault": {
+			"agentThinking": false
+		}
+	},
+	"models": {
+		"strong": {
+			"model": {
+				"provider": "openrouter",
+				"id": "deepseek/deepseek-v4.1-flash-1017"
+			},
+			"thinkingLevel": "low"
+		},
+		"cheap": {
+			"model": {
+				"provider": "openrouter",
+				"id": "tencent/hy4-flash"
+			},
+			"thinkingLevel": "medium"
+		},
+		"vision": {
+			"model": {
+				"provider": "openrouter",
+				"id": "google/gemini-3.5-flash-lite"
+			},
+			"thinkingLevel": "medium"
+		}
+	}
+}

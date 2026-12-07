@@ -1,0 +1,7 @@
+{
+	"autoSyncMinutes": 5,
+	"pullOnStart": false,
+	"autoPush": false,
+	"commitMessage": "learnharness backup: {{date}}",
+	"conflictMode": "auto"
+}
