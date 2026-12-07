@@ -1,0 +1,81 @@
+{
+	"id": "job_mxdixige_ff1bfc50",
+	"kind": "visual",
+	"chatId": "chat_mxdhp8w5_fc1e802c",
+	"toolCallId": "call-0aea9a79-17f7-4c17-b0c2-8c8cf26f9beb",
+	"input": {
+		"brief": "A single clean 2D coordinate plane figure, axes drawn from -1 to 5 on both x and y with light gridlines every 1 unit and small tick labels on the axes.\n\nShow one vector as an arrow from the origin (0,0) to the point (3,2). Draw the arrow shaft with a solid arrowhead at (3,2), and label the arrow itself \"v = (3, 2)\" near the middle of the shaft, slightly above it.\n\nAdd dashed guide lines to show the components: a dashed horizontal line from (0,0) to (3,0) along the x-axis, a dashed vertical line from (3,0) up to (3,2), and a small right-angle square marker at the corner (3,0).\n\nLabel the horizontal dashed segment \"a = 3\" below it, and the vertical dashed segment \"b = 2\" to its right. Label the origin with a small \"0\".\n\nDraw the point (3,2) as a small filled dot. Style: black lines on white, thin strokes, no color except maybe the arrow in a single calm blue. Plain sans-serif labels, math-style italic variables. No title, no legend."
+	},
+	"status": "done",
+	"activity": "finished",
+	"createdAt": "2026-12-07T17:08:04.142Z",
+	"updatedAt": "2026-12-07T17:08:34.748Z",
+	"usage": {
+		"model": "openrouter:google/gemini-3.5-flash-lite",
+		"inputTokens": 23370,
+		"outputTokens": 9912,
+		"cacheReadTokens": 8025,
+		"cacheWriteTokens": 0,
+		"reasoningTokens": 4142,
+		"cacheWrite1hTokens": 0,
+		"steps": 5,
+		"calls": [
+			{
+				"inputTokens": 1115,
+				"outputTokens": 5533,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0,
+				"reasoningTokens": 2682
+			},
+			{
+				"inputTokens": 6666,
+				"outputTokens": 20,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0,
+				"reasoningTokens": 10
+			},
+			{
+				"inputTokens": 5124,
+				"outputTokens": 4239,
+				"cacheReadTokens": 0,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0,
+				"reasoningTokens": 1450
+			},
+			{
+				"inputTokens": 5365,
+				"outputTokens": 48,
+				"cacheReadTokens": 4016,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0,
+				"reasoningTokens": 0
+			},
+			{
+				"inputTokens": 5100,
+				"outputTokens": 72,
+				"cacheReadTokens": 4009,
+				"cacheWriteTokens": 0,
+				"cacheWrite1hTokens": 0,
+				"reasoningTokens": 0
+			}
+		],
+		"lastStep": {
+			"inputTokens": 5100,
+			"outputTokens": 72,
+			"cacheReadTokens": 4009,
+			"cacheWriteTokens": 0,
+			"cacheWrite1hTokens": 0,
+			"reasoningTokens": 0
+		}
+	},
+	"result": {
+		"svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\" viewBox=\"0 0 600 600\">\n  <rect width=\"600\" height=\"600\" fill=\"#ffffff\"/>\n\n  <!-- Gridlines -->\n  <line x1=\"60\" y1=\"60\" x2=\"60\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"140\" y1=\"60\" x2=\"140\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"220\" y1=\"60\" x2=\"220\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"300\" y1=\"60\" x2=\"300\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"380\" y1=\"60\" x2=\"380\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"460\" y1=\"60\" x2=\"460\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"540\" y1=\"60\" x2=\"540\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n\n  <line x1=\"60\" y1=\"60\" x2=\"540\" y2=\"60\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"60\" y1=\"140\" x2=\"540\" y2=\"140\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"60\" y1=\"220\" x2=\"540\" y2=\"220\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"60\" y1=\"300\" x2=\"540\" y2=\"300\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"60\" y1=\"380\" x2=\"540\" y2=\"380\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"60\" y1=\"460\" x2=\"540\" y2=\"460\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n  <line x1=\"60\" y1=\"540\" x2=\"540\" y2=\"540\" stroke=\"#e5e7eb\" stroke-width=\"1\"/>\n\n  <!-- Axes -->\n  <line x1=\"60\" y1=\"460\" x2=\"555\" y2=\"460\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arrow-axis)\"/>\n  <line x1=\"140\" y1=\"540\" x2=\"140\" y2=\"45\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arrow-axis)\"/>\n\n  <!-- Arrow markers -->\n  <defs>\n    <marker id=\"arrow-axis\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 2 L 8 5 L 0 8 z\" fill=\"#1f2937\"/>\n    </marker>\n    <marker id=\"arrow-vector\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 2 L 9 5 L 0 8 z\" fill=\"#2563eb\"/>\n    </marker>\n  </defs>\n\n  <!-- Axis Ticks & Labels -->\n  <!-- X Axis Ticks -->\n  <line x1=\"60\" y1=\"456\" x2=\"60\" y2=\"464\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"60\" y=\"478\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">-1</text>\n\n  <line x1=\"220\" y1=\"456\" x2=\"220\" y2=\"464\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"220\" y=\"478\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">1</text>\n\n  <line x1=\"300\" y1=\"456\" x2=\"300\" y2=\"464\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"478\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">2</text>\n\n  <line x1=\"380\" y1=\"456\" x2=\"380\" y2=\"464\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"380\" y=\"478\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">3</text>\n\n  <line x1=\"460\" y1=\"456\" x2=\"460\" y2=\"464\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"478\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">4</text>\n\n  <line x1=\"540\" y1=\"456\" x2=\"540\" y2=\"464\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"540\" y=\"478\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">5</text>\n\n  <!-- Y Axis Ticks -->\n  <line x1=\"136\" y1=\"540\" x2=\"144\" y2=\"540\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"124\" y=\"544\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">-1</text>\n\n  <line x1=\"136\" y1=\"380\" x2=\"144\" y2=\"380\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"124\" y=\"384\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">1</text>\n\n  <line x1=\"136\" y1=\"300\" x2=\"144\" y2=\"300\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"124\" y=\"304\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">2</text>\n\n  <line x1=\"136\" y1=\"220\" x2=\"144\" y2=\"220\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"124\" y=\"224\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">3</text>\n\n  <line x1=\"136\" y1=\"140\" x2=\"144\" y2=\"140\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"124\" y=\"144\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">4</text>\n\n  <line x1=\"136\" y1=\"60\" x2=\"144\" y2=\"60\" stroke=\"#1f2937\" stroke-width=\"1\"/>\n  <text x=\"124\" y=\"64\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#4b5563\">5</text>\n\n  <!-- Origin label -->\n  <text x=\"128\" y=\"476\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2937\">0</text>\n\n  <!-- Dashed guide lines -->\n  <line x1=\"140\" y1=\"460\" x2=\"380\" y2=\"460\" stroke=\"#4b5563\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"380\" y1=\"460\" x2=\"380\" y2=\"300\" stroke=\"#4b5563\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n\n  <!-- Right angle marker at (3,0) -->\n  <polyline points=\"368,460 368,448 380,448\" fill=\"none\" stroke=\"#4b5563\" stroke-width=\"1\"/>\n\n  <!-- Component labels -->\n  <text x=\"260\" y=\"482\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#1f2937\">\n    <tspan font-style=\"italic\">a</tspan> = 3\n  </text>\n  <text x=\"395\" y=\"385\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#1f2937\">\n    <tspan font-style=\"italic\">b</tspan> = 2\n  </text>\n\n  <!-- Vector v = (3, 2) -->\n  <line x1=\"140\" y1=\"460\" x2=\"380\" y2=\"300\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-vector)\"/>\n\n  <!-- Vector label -->\n  <text x=\"250\" y=\"362\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#2563eb\">\n    <tspan font-style=\"italic\">v</tspan> = (3, 2)\n  </text>\n\n  <!-- Point (3,2) dot -->\n  <circle cx=\"380\" cy=\"300\" r=\"4\" fill=\"#2563eb\"/>\n</svg>\n",
+		"notes": "The figure cleanly and accurately displays the 2D coordinate plane with axes from -1 to 5, light grid lines, the vector $\\mathbf{v} = (3, 2)$ in blue, component guide lines $a = 3$ and $b = 2$, a right-angle marker, and all specified point and origin labels."
+	},
+	"delivery": {
+		"kind": "result",
+		"status": "pending"
+	}
+}
