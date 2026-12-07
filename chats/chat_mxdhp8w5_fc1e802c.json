@@ -2,7 +2,7 @@
 	"id": "chat_mxdhp8w5_fc1e802c",
 	"title": "Linear Algibra for AI",
 	"createdAt": "2026-12-07T16:33:38.885Z",
-	"updatedAt": "2026-12-07T17:33:15.962Z",
+	"updatedAt": "2026-12-07T17:42:56.375Z",
 	"messages": [
 		{
 			"id": "msg_mxdhp92r_22f01de2",
@@ -2390,6 +2390,266 @@
 			"durationMs": 15456,
 			"thinkingLevel": "low",
 			"id": "msg_mxdjtwza_130d5579"
+		},
+		{
+			"id": "msg_mxdk1xgn_4dcc44ac",
+			"role": "toolResult",
+			"toolCallId": "call-49e58834-5bf7-4ae0-a79a-37dfde5e21a5",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":1,\"B\":4,\"C\":3,\"D\":2},\"answers\":[{\"index\":4,\"label\":\"$\\\\begin{pmatrix}3\\\\\\\\-2\\\\end{pmatrix}$\",\"letter\":\"D\"}],\"correct\":false,\"confidence\":90,\"thinking\":\"This vectors multiply directly to the vectors. So you one will be directly multiplied with the three. So likewise, u of two into v of minus one. So the vector three minus two will be added.\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Compute $\\mathbf{u}\\cdot\\mathbf{v}$ for $\\mathbf{u}=\\begin{pmatrix}1\\\\\\\\2\\end{pmatrix}$ and $\\mathbf{v}=\\begin{pmatrix}3\\\\\\\\-1\\end{pmatrix}$.",
+				"options": [
+					{
+						"index": 1,
+						"label": "$1$"
+					},
+					{
+						"index": 2,
+						"label": "$-5$"
+					},
+					{
+						"index": 3,
+						"label": "$5$"
+					},
+					{
+						"index": 4,
+						"label": "$\\begin{pmatrix}3\\\\-2\\end{pmatrix}$"
+					}
+				],
+				"optionOrder": {
+					"A": 1,
+					"B": 4,
+					"C": 3,
+					"D": 2
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$\\begin{pmatrix}3\\\\-2\\end{pmatrix}$",
+						"value": "vec",
+						"index": 4
+					}
+				],
+				"thinking": "This vectors multiply directly to the vectors. So you one will be directly multiplied with the three. So likewise, u of two into v of minus one. So the vector three minus two will be added.",
+				"answeredAt": "2026-12-07T17:39:29.815Z",
+				"correctIndices": [
+					1
+				],
+				"explanation": "Multiply matching positions, then add:\\n\\n$$\\n\\\\mathbf{u}\\\\cdot\\\\mathbf{v}=1\\\\cdot3+2\\\\cdot(-1)=3-2=1\\n$$\\n\\nThe positive sign says the two are closer to aligned than perpendicular — but not by much, which is what the small magnitude $1$ reports.\\n\\nThe distractors are the standard slips: $\\\\begin{pmatrix}3\\\\\\\\-2\\\\end{pmatrix}$ stops after multiplying componentwise and never adds, leaving a vector where the dot product must return a single number; $5$ adds all four entries ($1+2+3-1$) instead of multiplying matching ones; $-5$ comes from mishandling the sign on the second pair.",
+				"correct": false,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796665169831
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": "He picked the vector (3,-2) — he multiplied componentwise and, in thinking, said \"will be added\" but stopped at the vector. So he got the multiplication right but didn't sum. The explanation option literally called this out.\n\nDiagnosis: he hasn't internalized \"the dot product returns a NUMBER\". He did componentwise product and stopped. Repair: make clear the dot product collapses to one number — the whole point of the design problem was a single number encoding alignment; a vector can't report alignment in one slot.\n\nRepair step concretely: \n1. Show the two-step structure: products first, then sum. Write (3, -2) → then add 3 + (-2) = 1.\n2. Emphasize: the sum is what mixes positions together. Without it, you have a vector again, and its entries don't compare anything — position 1 in u only met position 1 in v, so you learn nothing about the whole alignment; the total is what aggregates.\n3. Give the physical/design framing: the design problem demanded ONE number; a two-component answer doesn't even have the right shape.\n\nThen re-check with different numbers, e.g. u=(2,-1), v=(3,4): 6-4=2. Distractors include the vector (6,-4).\n\nEmphasize the two operations: multiply pairwise → add everything. \n\nAlso note: confidence 90 on a wrong answer again — twice now. Mention: when confidence is high and the answer is wrong, the repair matters more. Keep brief.\n\nWrite compactly and re-check.",
+					"thinkingSignature": "[{\"type\":\"reasoning.text\",\"text\":\"He picked the vector (3,-2) — he multiplied componentwise and, in thinking, said \\\"will be added\\\" but stopped at the vector. So he got the multiplication right but didn't sum. The explanation option literally called this out.\\n\\nDiagnosis: he hasn't internalized \\\"the dot product returns a NUMBER\\\". He did componentwise product and stopped. Repair: make clear the dot product collapses to one number — the whole point of the design problem was a single number encoding alignment; a vector can't report alignment in one slot.\\n\\nRepair step concretely: \\n1. Show the two-step structure: products first, then sum. Write (3, -2) → then add 3 + (-2) = 1.\\n2. Emphasize: the sum is what mixes positions together. Without it, you have a vector again, and its entries don't compare anything — position 1 in u only met position 1 in v, so you learn nothing about the whole alignment; the total is what aggregates.\\n3. Give the physical/design framing: the design problem demanded ONE number; a two-component answer doesn't even have the right shape.\\n\\nThen re-check with different numbers, e.g. u=(2,-1), v=(3,4): 6-4=2. Distractors include the vector (6,-4).\\n\\nEmphasize the two operations: multiply pairwise → add everything. \\n\\nAlso note: confidence 90 on a wrong answer again — twice now. Mention: when confidence is high and the answer is wrong, the repair matters more. Keep brief.\\n\\nWrite compactly and re-check.\",\"format\":\"unknown\",\"index\":0}]"
+				},
+				{
+					"type": "text",
+					"text": "Miss, and the useful part is in the thinking: you multiplied the matching components correctly, then stopped — you wrote \"will be added\" but answered with the un-added vector $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$.\n\nThat drop is the whole failure. Remember what the design problem demanded: **one number** whose sign and size report alignment. A vector cannot do that job — $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$ has no single slot meaning \"how aligned are these two,\" and its first entry only ever met $u_1$ while its second only met $u_2$. Nothing has combined the evidence.\n\nSo the dot product is a two-stage machine, and both stages are obligatory:\n\n$$\\underbrace{\\begin{pmatrix}1\\\\2\\end{pmatrix}\\cdot\\begin{pmatrix}3\\\\-1\\end{pmatrix} = \\begin{pmatrix}1\\cdot3\\\\2\\cdot(-1)\\end{pmatrix}}_{\\text{stage 1: pair up matching positions, multiply}} \\;\\longrightarrow\\; \\underbrace{\\begin{pmatrix}3\\\\-2\\end{pmatrix} \\;\\xrightarrow{\\;\\text{add}\\;} \\; 3+(-2) = 1}_{\\text{stage 2: sum to a single number}}$$\n\nStage 2 is not cleanup — it's where the alignment gets computed. The pairs with matching signs add to something big; the pairs with opposite signs eat into it. Only the sum knows the total.\n\nShape test, if you ever doubt it: the inputs are vectors, the output is a **scalar**. If your answer still has a list in it, the operation isn't finished.\n\nThat's the second confident miss in a row on this node, so it's worth saying plainly: on dot products, check that you've produced a number before you pick a letter."
+				},
+				{
+					"type": "toolCall",
+					"id": "call-134c3b61-9c3e-472d-8f23-2840d61690ea",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "dot",
+						"question": "Compute $\\mathbf{u}\\cdot\\mathbf{v}$ for $\\mathbf{u}=\\begin{pmatrix}2\\\\\\\\-1\\end{pmatrix}$ and $\\mathbf{v}=\\begin{pmatrix}3\\\\\\\\4\\end{pmatrix}$.",
+						"options": [
+							{
+								"label": "$2$",
+								"value": "2"
+							},
+							{
+								"label": "$\\begin{pmatrix}6\\\\-4\\end{pmatrix}$",
+								"value": "vec"
+							},
+							{
+								"label": "$10$",
+								"value": "10"
+							},
+							{
+								"label": "$14$",
+								"value": "14"
+							}
+						],
+						"explanation": "Pair, multiply, then sum:\\n\\n$$\\n\\\\mathbf{u}\\\\cdot\\\\mathbf{v}=2\\\\cdot3+(-1)\\\\cdot4=6-4=2\\n$$\\n\\nOne number, positive and small — the two vectors are slightly more aligned than perpendicular.\\n\\n$\\\\begin{pmatrix}6\\\\\\\\-4\\\\end{pmatrix}$ is stage 1 only. $14$ is $6+8$: the second pair computed as $(-1)\\\\cdot(-4)$, inventing a sign flip that isn't there. $10$ comes from dropping the negative entirely, $6+4$.",
+						"correctAnswer": "2"
+					}
+				}
+			],
+			"api": "openai-completions",
+			"provider": "openrouter",
+			"model": "deepseek/deepseek-v4.1-flash-1017",
+			"usage": {
+				"input": 3265,
+				"output": 1048,
+				"cacheRead": 38912,
+				"cacheWrite": 0,
+				"reasoning": 335,
+				"totalTokens": 43225,
+				"cost": {
+					"input": 0.00048975,
+					"output": 0.0006288,
+					"cacheRead": 0.000116736,
+					"cacheWrite": 0,
+					"total": 0.000932155,
+					"totalFromProvider": true
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796665169903,
+			"responseId": "gen-1796665170-Xk64JXxZ5Gvwgek0YOhU",
+			"rawStopReason": "tool_calls",
+			"durationMs": 5946,
+			"thinkingLevel": "low",
+			"id": "msg_mxdk223y_3cd5588d"
+		},
+		{
+			"id": "msg_mxdk65a6_02dcc850",
+			"role": "toolResult",
+			"toolCallId": "call-134c3b61-9c3e-472d-8f23-2840d61690ea",
+			"toolName": "quiz",
+			"content": [
+				{
+					"type": "text",
+					"text": "{\"kind\":\"quiz\",\"optionOrder\":{\"A\":3,\"B\":2,\"C\":4,\"D\":1},\"answers\":[{\"index\":4,\"label\":\"$2$\",\"letter\":\"D\"}],\"correct\":true,\"confidence\":90,\"thinking\":\"From the upper calculation, I missed out. So we end this. U two into three, u two six, and the minus one into four is equal to minus four. So after this one, we will be adding them up. So six minus four So it will be two. That's the answer.\"}"
+				}
+			],
+			"details": {
+				"kind": "quiz",
+				"tool": "quiz",
+				"questionType": "check",
+				"questionText": "Compute $\\mathbf{u}\\cdot\\mathbf{v}$ for $\\mathbf{u}=\\begin{pmatrix}2\\\\\\\\-1\\end{pmatrix}$ and $\\mathbf{v}=\\begin{pmatrix}3\\\\\\\\4\\end{pmatrix}$.",
+				"options": [
+					{
+						"index": 1,
+						"label": "$10$"
+					},
+					{
+						"index": 2,
+						"label": "$\\begin{pmatrix}6\\\\-4\\end{pmatrix}$"
+					},
+					{
+						"index": 3,
+						"label": "$14$"
+					},
+					{
+						"index": 4,
+						"label": "$2$"
+					}
+				],
+				"optionOrder": {
+					"A": 3,
+					"B": 2,
+					"C": 4,
+					"D": 1
+				},
+				"dontKnow": false,
+				"answers": [
+					{
+						"label": "$2$",
+						"value": "2",
+						"index": 4
+					}
+				],
+				"thinking": "From the upper calculation, I missed out. So we end this. U two into three, u two six, and the minus one into four is equal to minus four. So after this one, we will be adding them up. So six minus four So it will be two. That's the answer.",
+				"answeredAt": "2026-12-07T17:42:46.568Z",
+				"correctIndices": [
+					4
+				],
+				"explanation": "Pair, multiply, then sum:\\n\\n$$\\n\\\\mathbf{u}\\\\cdot\\\\mathbf{v}=2\\\\cdot3+(-1)\\\\cdot4=6-4=2\\n$$\\n\\nOne number, positive and small — the two vectors are slightly more aligned than perpendicular.\\n\\n$\\\\begin{pmatrix}6\\\\\\\\-4\\\\end{pmatrix}$ is stage 1 only. $14$ is $6+8$: the second pair computed as $(-1)\\\\cdot(-4)$, inventing a sign flip that isn't there. $10$ comes from dropping the negative entirely, $6+4$.",
+				"correct": true,
+				"confidence": 90
+			},
+			"isError": false,
+			"timestamp": 1796665366590
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": "Correct at 90 with the lesson learned. Good.\n\nNow continue `dot` node: the meaning — projection and angle, cos θ. This is the second half of the dot node.\n\nMotivated path: We have a number. What does its magnitude mean? We know sign = alignment. To interpret magnitude we need a scale-free version and the projection.\n\nStep: unit vectors. Define u/‖u‖ as the unit vector in u's direction (dividing by length). Then for unit vectors, dot product ∈ [-1,1] — why? Because the amount of u along unit d can't exceed 1. Let's derive: let d be unit, and v arbitrary. The dot product v·d = the length of the projection of v onto d... but is that derived or asserted? I want to derive it.\n\nDerivation of projection using the decomposition: v = (v·d)d + (v − (v·d)d). Claim the second piece is perpendicular to d: compute its dot with d: v·d − (v·d)(d·d) = v·d − v·d·1 = 0. Yes! Since d·d = 1. So the remainder is perpendicular to d. That's a beautiful, checkable derivation: the dot product is exactly the number along d that leaves a perpendicular remainder. So v·d = signed length of v's shadow on the d-axis.\n\nThen: since the shadow can't be longer than v itself, |v·d| ≤ ‖v‖, with equality when aligned. That gives |cos θ| ≤ 1 for free — the Cauchy–Schwarz inequality, discovered rather than named.\n\nThen: for unit u, v: cos θ = u·v. And general: cos θ = u·v/(‖u‖‖v‖).\n\nMotivate why we want this: cosine similarity = the standard ML tool for \"how similar are two vectors\", scale-free; attention uses raw dot products (QKᵀ) rather than cosine — worth noting honestly: transformers use raw dot products, not normalized cosine, and divide by √d. That's a fine detail to mention later or now. Maybe now briefly: \"attention uses unnormalized dot products, which is why the √d scaling exists\" — that's a forward pointer; keep it until the attention node to avoid clutter. I'll mention one line.\n\nThis is a meaty turn. Let me structure:\n1. Setting: we have a number, want to read it as geometry. Start with unit vectors.\n2. The decomposition derivation (the shadow). \n3. Consequence: |v·d| ≤ ‖v‖, cos θ ∈ [−1,1].\n4. cos θ formula.\n\nThen check: cosine similarity of two vectors, e.g. u=(3,0), v=(1,1)? cos = 3/(3·√2) = 1/√2 ≈ 0.707. Options: 1/√2, 1/2, √2, 3/2. Hmm. Or an orthogonality-with-parameters check. Since dot mechanics is now solid, the meaning check should be applied: \"two vectors have u·v = 0, what's the angle\" — trivial. Better: given u=(1,0), and v=(0.6, 0.8) which is unit, what is the projection length of v along u and how aligned? \n\nGood check: \"Let u = (1,0) and v = (0.6, 0.8). What is the length of v's shadow on the x-axis, and is that consistent?\" Too compound.\n\nSimplest meaningful: compute cos θ for u=(2,0), v=(1,1): u·v = 2, ‖u‖=2, ‖v‖=√2, cos = 2/(2√2)=1/√2. Options: 1/√2, 1/2, 2, √2. Distractors reveal: forgetting normalization (2), etc. Good.\n\nLet me write it, and include derivation carefully — moderate length. Use a callout? Maybe for the cos formula (important later). Fine.\n\nLet me be careful with wording on the projection: \"v·d is the signed length of v's shadow on the line through d\". Derive as: write v = s·d + r, with r ⊥ d. Then dot both sides with d: v·d = s(d·d) + r·d = s. So s = v·d. This is clean and uses linearity of the dot product in the second slot (already established).\n\nAssumption: such decomposition exists and is unique — reasonable to state as: there's exactly one way to split v into a piece along d and a piece perpendicular. That's intuitive (drop a perpendicular). Fine, assert with justification \"drop the perpendicular from the tip onto the line; the foot is the closest point on the line\" — acceptable.\n\nWrite.",
+					"thinkingSignature": "[{\"type\":\"reasoning.text\",\"text\":\"Correct at 90 with the lesson learned. Good.\\n\\nNow continue `dot` node: the meaning — projection and angle, cos θ. This is the second half of the dot node.\\n\\nMotivated path: We have a number. What does its magnitude mean? We know sign = alignment. To interpret magnitude we need a scale-free version and the projection.\\n\\nStep: unit vectors. Define u/‖u‖ as the unit vector in u's direction (dividing by length). Then for unit vectors, dot product ∈ [-1,1] — why? Because the amount of u along unit d can't exceed 1. Let's derive: let d be unit, and v arbitrary. The dot product v·d = the length of the projection of v onto d... but is that derived or asserted? I want to derive it.\\n\\nDerivation of projection using the decomposition: v = (v·d)d + (v − (v·d)d). Claim the second piece is perpendicular to d: compute its dot with d: v·d − (v·d)(d·d) = v·d − v·d·1 = 0. Yes! Since d·d = 1. So the remainder is perpendicular to d. That's a beautiful, checkable derivation: the dot product is exactly the number along d that leaves a perpendicular remainder. So v·d = signed length of v's shadow on the d-axis.\\n\\nThen: since the shadow can't be longer than v itself, |v·d| ≤ ‖v‖, with equality when aligned. That gives |cos θ| ≤ 1 for free — the Cauchy–Schwarz inequality, discovered rather than named.\\n\\nThen: for unit u, v: cos θ = u·v. And general: cos θ = u·v/(‖u‖‖v‖).\\n\\nMotivate why we want this: cosine similarity = the standard ML tool for \\\"how similar are two vectors\\\", scale-free; attention uses raw dot products (QKᵀ) rather than cosine — worth noting honestly: transformers use raw dot products, not normalized cosine, and divide by √d. That's a fine detail to mention later or now. Maybe now briefly: \\\"attention uses unnormalized dot products, which is why the √d scaling exists\\\" — that's a forward pointer; keep it until the attention node to avoid clutter. I'll mention one line.\\n\\nThis is a meaty turn. Let me structure:\\n1. Setting: we have a number, want to read it as geometry. Start with unit vectors.\\n2. The decomposition derivation (the shadow). \\n3. Consequence: |v·d| ≤ ‖v‖, cos θ ∈ [−1,1].\\n4. cos θ formula.\\n\\nThen check: cosine similarity of two vectors, e.g. u=(3,0), v=(1,1)? cos = 3/(3·√2) = 1/√2 ≈ 0.707. Options: 1/√2, 1/2, √2, 3/2. Hmm. Or an orthogonality-with-parameters check. Since dot mechanics is now solid, the meaning check should be applied: \\\"two vectors have u·v = 0, what's the angle\\\" — trivial. Better: given u=(1,0), and v=(0.6, 0.8) which is unit, what is the projection length of v along u and how aligned? \\n\\nGood check: \\\"Let u = (1,0) and v = (0.6, 0.8). What is the length of v's shadow on the x-axis, and is that consistent?\\\" Too compound.\\n\\nSimplest meaningful: compute cos θ for u=(2,0), v=(1,1): u·v = 2, ‖u‖=2, ‖v‖=√2, cos = 2/(2√2)=1/√2. Options: 1/√2, 1/2, 2, √2. Distractors reveal: forgetting normalization (2), etc. Good.\\n\\nLet me write it, and include derivation carefully — moderate length. Use a callout? Maybe for the cos formula (important later). Fine.\\n\\nLet me be careful with wording on the projection: \\\"v·d is the signed length of v's shadow on the line through d\\\". Derive as: write v = s·d + r, with r ⊥ d. Then dot both sides with d: v·d = s(d·d) + r·d = s. So s = v·d. This is clean and uses linearity of the dot product in the second slot (already established).\\n\\nAssumption: such decomposition exists and is unique — reasonable to state as: there's exactly one way to split v into a piece along d and a piece perpendicular. That's intuitive (drop a perpendicular). Fine, assert with justification \\\"drop the perpendicular from the tip onto the line; the foot is the closest point on the line\\\" — acceptable.\\n\\nWrite.\",\"format\":\"unknown\",\"index\":0}]"
+				},
+				{
+					"type": "text",
+					"text": "Right — the number collapsed to a scalar and you got there cleanly. Dot product mechanics are in place. Now what the number *means*.\n\nStart with **unit vectors**: $\\mathbf{d}$ is a unit vector if $\\lVert\\mathbf{d}\\rVert=1$. Any nonzero vector gives one by dividing by its length, $\\hat{\\mathbf{u}}=\\mathbf{u}/\\lVert\\mathbf{u}\\rVert$, which is the same direction with length $1$ — scaling by $c=1/\\lVert\\mathbf{u}\\rVert$, which you already know how to do.\n\nNow the geometric content. Take any vector $\\mathbf{v}$ and a unit vector $\\mathbf{d}$. Drop a perpendicular from the tip of $\\mathbf{v}$ onto the line through $\\mathbf{d}$. That splits $\\mathbf{v}$ into two pieces — one lying along $\\mathbf{d}$, one perpendicular to it:\n\n$$\\mathbf{v} = s\\,\\mathbf{d} + \\mathbf{r}, \\qquad \\mathbf{r}\\perp\\mathbf{d}$$\n\nwhere $s$ is the **signed length of the shadow** of $\\mathbf{v}$ on the $\\mathbf{d}$-line (negative if $\\mathbf{v}$ points away from $\\mathbf{d}$). The question is what $s$ is. Dot both sides with $\\mathbf{d}$, using linearity and $\\mathbf{d}\\cdot\\mathbf{d}=\\lVert\\mathbf{d}\\rVert^2=1$:\n\n$$\\mathbf{v}\\cdot\\mathbf{d} = s(\\mathbf{d}\\cdot\\mathbf{d}) + \\mathbf{r}\\cdot\\mathbf{d} = s\\cdot 1 + 0 = s$$\n\nThe perpendicular piece contributes nothing, because a perpendicular dot product is zero. So:\n\n$$s = \\mathbf{v}\\cdot\\mathbf{d}$$\n\n> [!IMPORTANT]\n> Dotting with a **unit** vector measures the **signed length of the shadow** of that vector along the direction. This is the projection, and the dot product is how you compute it.\n\nTwo consequences, both immediate and both load-bearing:\n\n**1. The shadow is never longer than the vector.** Since the shadow is a leg of a right triangle whose hypotenuse is $\\mathbf{v}$, $|s|\\le\\lVert\\mathbf{v}\\rVert$. For unit vectors that means $|\\mathbf{u}\\cdot\\mathbf{v}|\\le 1$ — so a dot product of unit vectors is a number in $[-1,1]$: $-1$ opposed, $0$ perpendicular, $+1$ aligned.\n\n**2. The angle is now extractable.** The shadow is $\\lVert\\mathbf{v}\\rVert\\cos\\theta$, so $\\mathbf{v}\\cdot\\mathbf{d}=\\lVert\\mathbf{v}\\rVert\\cos\\theta$, and in general:\n\n$$\\mathbf{u}\\cdot\\mathbf{v} = \\lVert\\mathbf{u}\\rVert\\,\\lVert\\mathbf{v}\\rVert\\cos\\theta \\qquad\\Longleftrightarrow\\qquad \\cos\\theta = \\frac{\\mathbf{u}\\cdot\\mathbf{v}}{\\lVert\\mathbf{u}\\rVert\\lVert\\mathbf{v}\\rVert}$$\n\nThe right-hand version is **cosine similarity**: the dot product with the lengths divided out, so it reports angle only and is blind to scale. That scale-blindness is precisely why ML uses it to compare embeddings of different magnitudes. (Attention does *not* normalize — it uses raw dot products, and you'll see later what problem that creates and how the $\\sqrt{d}$ in $\\mathrm{softmax}(QK^\\top/\\sqrt{d})$ fixes it.)"
+				},
+				{
+					"type": "toolCall",
+					"id": "call-a8c8e7dd-c1ae-4d8d-a09b-10ef6562f309",
+					"name": "quiz",
+					"arguments": {
+						"type": "check",
+						"nodeId": "dot",
+						"question": "For $\\mathbf{u}=\\begin{pmatrix}2\\\\\\\\0\\end{pmatrix}$ and $\\mathbf{v}=\\begin{pmatrix}1\\\\\\\\1\\end{pmatrix}$, what is $\\cos\\theta$ between them?",
+						"options": [
+							{
+								"label": "$\\dfrac{1}{\\sqrt{2}}$",
+								"value": "ok"
+							},
+							{
+								"label": "$2$",
+								"value": "two"
+							},
+							{
+								"label": "$\\dfrac{1}{2}$",
+								"value": "half"
+							},
+							{
+								"label": "$\\dfrac{1}{2\\sqrt{2}}$",
+								"value": "halfroot"
+							}
+						],
+						"explanation": "Three pieces:\\n\\n$$\\n\\\\mathbf{u}\\\\cdot\\\\mathbf{v}=2\\\\cdot1+0\\\\cdot1=2, \\\\qquad \\\\lVert\\\\mathbf{u}\\\\rVert=2, \\\\qquad \\\\lVert\\\\mathbf{v}\\\\rVert=\\\\sqrt{1+1}=\\\\sqrt{2}\\n$$\\n\\n$$\\n\\\\cos\\\\theta=\\\\frac{2}{2\\\\sqrt{2}}=\\\\frac{1}{\\\\sqrt{2}}\\\\approx 0.707\\n$$\\n\\nSanity check against the picture: $\\\\mathbf{u}$ lies on the $x$-axis and $\\\\mathbf{v}$ at $45^\\\\circ$ to it, and $\\\\cos 45^\\\\circ = 1/\\\\sqrt{2}$. Consistent.\\n\\n$2$ is the raw dot product with no normalizing — that's why the two lengths must be divided out. $1/2$ divides by $2\\\\sqrt2$ but drops the $2$ in the numerator; $1/(2\\\\sqrt2)$ treats the dot product as $1$ instead of $2$.",
+						"correctAnswer": "ok"
+					}
+				}
+			],
+			"api": "openai-completions",
+			"provider": "openrouter",
+			"model": "deepseek/deepseek-v4.1-flash-1017",
+			"usage": {
+				"input": 1367,
+				"output": 2223,
+				"cacheRead": 41984,
+				"cacheWrite": 0,
+				"reasoning": 1050,
+				"totalTokens": 45574,
+				"cost": {
+					"input": 0.00020505,
+					"output": 0.0013338,
+					"cacheRead": 0.000125952,
+					"cacheWrite": 0,
+					"total": 0.001446533,
+					"totalFromProvider": true
+				}
+			},
+			"stopReason": "toolUse",
+			"timestamp": 1796665366612,
+			"responseId": "gen-1796665366-ogX7OgKKKSMITpbVrmhQ",
+			"rawStopReason": "tool_calls",
+			"durationMs": 9742,
+			"thinkingLevel": "low",
+			"id": "msg_mxdk6ctt_abb7789e"
 		}
 	],
 	"version": 2,
@@ -2670,6 +2930,38 @@
 					"cacheWriteTokens": 0,
 					"cacheWrite1hTokens": 0,
 					"reasoningTokens": 1723
+				}
+			]
+		},
+		{
+			"id": "f5090523-53bf-4e4b-9674-85f3a85cee46",
+			"messageId": "msg_mxdk223y_3cd5588d",
+			"at": "2026-12-07T17:39:35.863Z",
+			"model": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+			"steps": [
+				{
+					"inputTokens": 3265,
+					"outputTokens": 1048,
+					"cacheReadTokens": 38912,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 335
+				}
+			]
+		},
+		{
+			"id": "6f966915-5ac0-448b-82d9-f6b2d3e48f9c",
+			"messageId": "msg_mxdk6ctt_abb7789e",
+			"at": "2026-12-07T17:42:56.394Z",
+			"model": "openrouter:deepseek/deepseek-v4.1-flash-1017",
+			"steps": [
+				{
+					"inputTokens": 1367,
+					"outputTokens": 2223,
+					"cacheReadTokens": 41984,
+					"cacheWriteTokens": 0,
+					"cacheWrite1hTokens": 0,
+					"reasoningTokens": 1050
 				}
 			]
 		}
